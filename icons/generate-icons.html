@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Icons</title>
+  <style>
+    body {
+      background: #0b0b0d;
+      color: #e4e4e7;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 24px;
+    }
+    h1 { font-size: 18px; font-weight: 700; }
+    p  { font-size: 13px; color: rgba(255,255,255,0.45); }
+    .canvases { display: flex; gap: 20px; align-items: flex-end; }
+    canvas { border-radius: 22%; border: 1px solid rgba(255,255,255,0.1); }
+    button {
+      padding: 10px 24px;
+      background: #7c72f0;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #6b60e8; }
+  </style>
+</head>
+<body>
+  <h1>Meeting Cost — Icon Generator</h1>
+  <p>Click "Download All Icons" — then move the 3 PNG files into the <code>icons/</code> folder.</p>
+
+  <div class="canvases">
+    <div><canvas id="c16"  width="16"  height="16"></canvas><br><small>16×16</small></div>
+    <div><canvas id="c48"  width="48"  height="48"></canvas><br><small>48×48</small></div>
+    <div><canvas id="c128" width="128" height="128"></canvas><br><small>128×128</small></div>
+  </div>
+
+  <button onclick="downloadAll()">Download All Icons</button>
+
+  <script>
+    function drawIcon(canvas) {
+      const s = canvas.width;
+      const ctx = canvas.getContext('2d');
+      const r = s * 0.18; // corner radius
+
+      // Background: rounded square
+      const grad = ctx.createLinearGradient(0, 0, s, s);
+      grad.addColorStop(0, '#18181c');
+      grad.addColorStop(1, '#0d0d10');
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(s - r, 0);
+      ctx.quadraticCurveTo(s, 0, s, r);
+      ctx.lineTo(s, s - r);
+      ctx.quadraticCurveTo(s, s, s - r, s);
+      ctx.lineTo(r, s);
+      ctx.quadraticCurveTo(0, s, 0, s - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle border
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = s * 0.018;
+      ctx.stroke();
+
+      // Dollar sign — vertical bar
+      const cx = s * 0.5;
+      const cy = s * 0.5;
+      const lw = s * 0.085;
+      const sh = s * 0.6;
+
+      ctx.strokeStyle = '#7c72f0';
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+
+      // Vertical line through centre
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - sh * 0.52);
+      ctx.lineTo(cx, cy + sh * 0.52);
+      ctx.stroke();
+
+      // Top arc
+      ctx.beginPath();
+      ctx.arc(cx, cy - sh * 0.12, sh * 0.22, Math.PI * 0.18, Math.PI * 1.82, false);
+      ctx.stroke();
+
+      // Bottom arc (flipped)
+      ctx.beginPath();
+      ctx.arc(cx, cy + sh * 0.12, sh * 0.22, Math.PI * 1.18, Math.PI * 0.18, false);
+      ctx.stroke();
+
+      // Small live dot — top right
+      if (s >= 48) {
+        const dr = s * 0.075;
+        const dx = s * 0.77;
+        const dy = s * 0.22;
+        ctx.beginPath();
+        ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+        ctx.fillStyle = '#4ade80';
+        ctx.fill();
+      }
+    }
+
+    ['c16','c48','c128'].forEach(id => {
+      drawIcon(document.getElementById(id));
+    });
+
+    function downloadAll() {
+      [['c16','icon16'],['c48','icon48'],['c128','icon128']].forEach(([id, name]) => {
+        const a = document.createElement('a');
+        a.download = `${name}.png`;
+        a.href = document.getElementById(id).toDataURL('image/png');
+        a.click();
+      });
+    }
+  </script>
+</body>
+</html>
