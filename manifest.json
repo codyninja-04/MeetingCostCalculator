@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Meeting Cost Calculator",
+  "short_name": "MeetCost",
+  "version": "1.0.0",
+  "description": "Watch exactly how much that meeting is costing your company — in real time, down to the second.",
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": ["https://meet.google.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content/inject.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
